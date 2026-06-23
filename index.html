@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Claude Code Internals — Interactive Course</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  *{box-sizing:border-box;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;
+    background:#0f172a;color:#f1f5f9;margin:0;padding:40px 24px;line-height:1.6;}
+  .hero{max-width:760px;margin:0 auto 60px;text-align:center;}
+  h1{font-size:36px;margin:0 0 12px;
+    background:linear-gradient(90deg,#60a5fa,#f472b6);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .sub{color:#94a3b8;font-size:16px;max-width:520px;margin:0 auto;}
+  .chapters{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px;}
+  .ch{display:flex;align-items:center;gap:16px;padding:20px 22px;
+    background:#1e293b;border:1px solid #334155;border-radius:12px;
+    text-decoration:none;color:inherit;transition:all .2s;}
+  .ch:hover{border-color:#60a5fa;background:#243044;transform:translateX(4px);}
+  .ch.disabled{opacity:.45;cursor:default;pointer-events:none;}
+  .ch-num{font-size:13px;font-weight:700;color:#94a3b8;font-family:ui-monospace,monospace;
+    background:#0f172a;padding:4px 10px;border-radius:6px;white-space:nowrap;}
+  .ch-body{flex:1;}
+  .ch-title{font-size:16px;font-weight:700;margin:0 0 4px;}
+  .ch.ready .ch-title{color:#f1f5f9;}
+  .ch-desc{font-size:13px;color:#64748b;margin:0;}
+  .ch-status{font-size:11px;font-weight:700;padding:3px 9px;border-radius:10px;white-space:nowrap;}
+  .ch.ready .ch-status{background:rgba(52,211,153,.15);color:#34d399;}
+  .ch.disabled .ch-status{background:rgba(100,116,139,.15);color:#94a3b8;}
+  footer{text-align:center;color:#334155;font-size:12px;margin-top:60px;}
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>Claude Code Internals</h1>
+  <p class="sub">Interactive visualizations showing how Claude Code works under the hood — assembled from real captured API calls and source code.</p>
+</div>
+<div class="chapters">
+  <a href="01-context/" class="ch ready">
+    <span class="ch-num">01</span>
+    <div class="ch-body">
+      <div class="ch-title">Context Engineering</div>
+      <div class="ch-desc">How Claude Code assembles the Anthropic API request body — from pressing Enter to the HTTP POST. Real captured data, step by step.</div>
+    </div>
+    <span class="ch-status">✅ Ready</span>
+  </a>
+  <div class="ch disabled">
+    <span class="ch-num">02</span>
+    <div class="ch-body">
+      <div class="ch-title">Skills</div>
+      <div class="ch-desc">How SKILL.md files get discovered, loaded, and injected into context as iMeta system-reminders.</div>
+    </div>
+    <span class="ch-status">🚧 Coming soon</span>
+  </div>
+  <div class="ch disabled">
+    <span class="ch-num">03</span>
+    <div class="ch-body">
+      <div class="ch-title">Subagents</div>
+      <div class="ch-desc">How the Agent tool forks child processes, how context is isolated, and how results flow back.</div>
+    </div>
+    <span class="ch-status">🚧 Coming soon</span>
+  </div>
+  <div class="ch disabled">
+    <span class="ch-num">04</span>
+    <div class="ch-body">
+      <div class="ch-title">Compact &amp; Compression</div>
+      <div class="ch-desc">6 compression mechanisms (TRB, snip, microcompact, collapse, autocompact, reactive) and when each fires.</div>
+    </div>
+    <span class="ch-status">🚧 Coming soon</span>
+  </div>
+  <div class="ch disabled">
+    <span class="ch-num">05</span>
+    <div class="ch-body">
+      <div class="ch-title">Prompt Cache</div>
+      <div class="ch-desc">How cache keys are computed, why static content always hits, and the cost difference between cache_read vs input tokens.</div>
+    </div>
+    <span class="ch-status">🚧 Coming soon</span>
+  </div>
+  <div class="ch disabled">
+    <span class="ch-num">06</span>
+    <div class="ch-body">
+      <div class="ch-title">Tool Use Loop</div>
+      <div class="ch-desc">How the agent loop decides to continue or exit — the role of needsFollowUp and all exit reasons.</div>
+    </div>
+    <span class="ch-status">🚧 Coming soon</span>
+  </div>
+</div>
+<footer>Built with real captured API data · Source: Claude Code src/</footer>
+</body>
+</html>
